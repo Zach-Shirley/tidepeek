@@ -120,3 +120,7 @@ body { background: radial-gradient(120% 90% at 50% 0%, #8fe3e6 0%, #3fb8c4 45%, 
 .end-stars { text-align: center; font-size: 40px; color: #ffd166; letter-spacing: 6px; }
 @media (max-width: 480px) { #pools .level em { display: none; } }
 @media (max-height: 500px) { .tip { display: none; } }
+
+/* banners sit in the tip strip below the cards, so they never cover the top row */
+.banner { top: auto; bottom: max(4px, env(safe-area-inset-bottom)); font-size: clamp(17px, 4.2vw, 24px); padding: 6px 18px; border-radius: 999px; background: rgba(20, 70, 90, 0.82); z-index: 5; }
+.card.tide .back { animation: ripple 0.7s ease-out 2; }

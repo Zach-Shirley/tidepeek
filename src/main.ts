@@ -99,7 +99,7 @@ function handle() {
       sfx('miss');
       for (const k of [e.a, e.b]) { cells[k].classList.remove('miss'); void cells[k].offsetWidth; cells[k].classList.add('miss'); }
       hideTimer = window.setTimeout(() => { game.hide(); handle(); }, 900);
-    } else if (e.type === 'tide') { sfx('tide'); refaces(e.a, e.b); banner('The tide shifts!'); }
+    } else if (e.type === 'tide') { sfx('tide'); refaces(e.a, e.b); banner('The tide swapped two hidden cards!'); }
     else if (e.type === 'win') { setTimeout(() => sfx('win'), 300); setTimeout(finish, 900); }
   }
   paint();
@@ -111,7 +111,7 @@ function finish() {
   const bests = store.best; const pb = bests[idx]; const isBest = pb === undefined || game.moves < pb;
   if (isBest) { bests[idx] = game.moves; store.best = bests; }
   const p = pars(game.pairs);
-  $('end-title').textContent = s === 3 ? 'Perfect memory!' : 'Pool cleared!';
+  $('end-title').textContent = game.misses === 0 ? 'Perfect memory!' : s === 3 ? 'Brilliant!' : 'Pool cleared!';
   $('end-stars').innerHTML = '★'.repeat(s) + '<i>' + '★'.repeat(3 - s) + '</i>';
   $('end-text').innerHTML = `${game.moves} moves (${game.misses} misses). ★★★ at ${p.three} or fewer, ★★ at ${p.two}.<br>` +
     (isBest ? (pb === undefined ? 'First clear!' : `New best! (was ${pb})`) : `Your best is ${pb} moves.`);

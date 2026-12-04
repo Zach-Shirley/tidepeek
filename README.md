@@ -1,6 +1,6 @@
 # Tidepeek
 
-**Status: Finished (v1.0, December 2026).** Playable on desktop and phones, installable, plays offline.
+**Status: Finished (v1.1, December 2026).** Playable on desktop and phones, installable, plays offline.
 
 A memory game in a sunny tide pool. Flip sand-dollar cards two at a time to find matching pairs of sea creatures: crabs, starfish, octopuses, pufferfish, seahorses and more, fifteen in all. Clear each pool in as few moves as you can. In the tidal pools, every few misses the tide swaps two hidden cards, so what you remember can drift away.
 
@@ -35,7 +35,7 @@ Vite and TypeScript with no runtime dependencies. The cards are real buttons wit
 
 - `npm test` (7 tests): every pool is dealt in exact pairs, matches stay up and misses turn back, a third flip turns a showing miss back, face-up cards ignore flips, the tide swaps after the right number of misses and keeps the deck in pairs, and the move targets. A player with perfect memory clears every pool on three seeds.
 - Headless Chromium (Playwright): how-to, menu, the pools list, Shallows solved through real clicks with a miss and three stars, the end screen (Space can't press a button by accident, Enter starts the next pool), keyboard flipping, a tide swap in Low Tide, Deep Reef fitting at 1280×720, 390×844 and 844×390, and saved stars and best moves after reload. No console errors.
-- A separate AI agent play-tested the live site in a browser.
+- A separate AI agent play-tested the live site in a browser (all 8 pools' layouts, tide swaps, keyboard, rapid clicking, saving) and found no blocking bugs. Its polish notes are fixed in v1.1: banners moved below the cards so they never cover the top row, clearer tide message with a stronger ripple, the end screen only says "Perfect memory!" with no misses, and the urchin and anemone recoloured so they no longer look like the jellyfish.
 - Not tested: real phones and how the music sounds on phone speakers.
 
 ## Known limitations
