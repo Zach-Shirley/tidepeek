@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#3fb8c4" />
+    <meta name="description" content="Tidepeek: flip sand-dollar cards in a sunny tide pool and find the matching sea creatures. Watch out for the tide!" />
+    <meta property="og:title" content="Tidepeek" />
+    <meta property="og:description" content="A memory game in a tide pool. Find every pair before the tide moves them." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Tidepeek</title>
+  </head>
+  <body>
+    <div class="water" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <main class="game" id="game" hidden>
+      <div class="bar">
+        <button class="pill btn-icon" id="menu-btn" type="button" aria-label="Menu">☰</button>
+        <div class="pill"><span class="lbl">Moves</span><b id="moves">0</b></div>
+        <div class="pill"><span class="lbl">Pairs</span><b id="pairs">0/0</b></div>
+        <div class="pill dim" id="par"></div>
+      </div>
+      <div class="board" id="board" role="grid" aria-label="Cards"></div>
+      <p class="tip" id="tip"></p>
+    </main>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Tide<span>peek</span></h1>
+        <p class="tag">Flip two cards at a time. Find every matching pair of sea creatures.</p>
+        <button class="btn primary" id="play" type="button">Pools <span id="stars-total"></span></button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="pools" hidden>
+      <div class="panel wide">
+        <div class="panel-head"><button class="btn ghost" id="pools-back" type="button">← Back</button><h2>Tide pools</h2></div>
+        <p class="tag">Fewer moves earn more stars. Each pool opens when you clear the one before.</p>
+        <div class="level-grid" id="pool-grid"></div>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>Tap or click a card to flip it, then flip a second one.</li>
+          <li>If the two creatures <b>match</b>, they stay face up. If not, they flip back. Try to remember where they were!</li>
+          <li>Clear the pool in as few <b>moves</b> as you can. Each pair you turn over is one move.</li>
+          <li>In <b>tidal pools</b>, the tide swaps two hidden cards every few misses. Watch for the ripple.</li>
+          <li>Keyboard: arrow keys move, Space or Enter flips, Esc goes to the menu.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Pool cleared!</h2>
+        <div class="end-stars" id="end-stars"></div>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Next pool</button>
+        <button class="btn" id="end-again" type="button">Play again</button>
+        <button class="btn" id="end-secondary" type="button">Pools</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
