@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Game, POOLS, pars } from '../src/engine';
+import { CALM, Game, HELPERS, Helper, POOLS, pars } from '../src/engine';
 
 /** A player with perfect memory: remembers every card it has seen. */
 function perfect(g: Game) {
@@ -89,5 +89,39 @@ describe('cards', () => {
   it('par grows with the pool size', () => {
     expect(pars(6)).toEqual({ three: 11, two: 15 });
     expect(pars(15).three).toBeGreaterThan(pars(6).three);
+  });
+});
+
+describe('helpers', () => {
+  const pairOf = (g: Game, h: Helper) => g.cards.map((c, i) => (c.kind === HELPERS[h].kind ? i : -1)).filter(i => i >= 0);
+  const earn = (g: Game, h: Helper) => { const [a, b] = pairOf(g, h); g.flip(a); g.flip(b); expect(g.ready).toContain(h); g.drain(); };
+  const miss = (g: Game) => { const a = g.cards.findIndex(c => c.state === 'down'), b = g.cards.findIndex((c, i) => i !== a && c.state === 'down' && c.kind !== g.cards[a].kind); g.flip(a); g.flip(b); g.hide(); };
+  it('every pool deals its own helpers, and matching one earns it once', () => {
+    for (const P of POOLS) for (const seed of [1, 2, 3]) { const g = new Game(P, seed); for (const h of P.helpers) { expect(pairOf(g, h).length).toBe(2); expect(g.use(h)).toBe(false); } earn(g, P.helpers[0]); }
+  });
+  it('the octopus peeks at a card and its neighbours for one move, and turns nothing over', () => {
+    const g = new Game(POOLS[1], 5); earn(g, 'octopus'); const m = g.moves;
+    const t = g.cards.findIndex(c => c.state === 'down'); g.use('octopus'); expect(g.moves).toBe(m);
+    g.use('octopus'); expect(g.armed).toBeNull(); expect(g.ready).toContain('octopus'); // put back
+    g.use('octopus'); g.peek(t, 4);
+    const e = g.drain().find(x => x.type === 'peek') as { cards: number[] };
+    expect(e.cards).toContain(t); for (const i of e.cards) { expect(g.cards[i].state).toBe('down'); expect(i === t || Math.abs(i - t) === 4 || (Math.abs(i - t) === 1 && Math.floor(i / 4) === Math.floor(t / 4))).toBe(true); }
+    expect(g.moves).toBe(m + 1); expect(g.use('octopus')).toBe(false);
+  });
+  it('the crab brings the match, with a card already turned over or the next one', () => {
+    for (const first of [true, false]) {
+      const g = new Game(POOLS[1], 6); earn(g, 'crab'); const m = g.moves, i = g.cards.findIndex(c => c.state === 'down');
+      if (first) { g.flip(i); g.use('crab'); } else { g.use('crab'); g.flip(i); }
+      expect(g.cards[i].state).toBe('matched'); expect(g.moves).toBe(m + 1); expect(g.open).toEqual([]); expect(g.armed).toBeNull();
+    }
+  });
+  it('the turtle holds back the next swaps, then the tide returns', () => {
+    const g = new Game(POOLS[5], 7); earn(g, 'turtle'); const m = g.moves; g.use('turtle'); expect(g.moves).toBe(m);
+    const seen: string[] = []; for (let i = 0; i < (CALM + 1) * 2; i++) { miss(g); seen.push(...g.drain().map(e => e.type).filter(t => t === 'calm' || t === 'tide')); }
+    expect(seen).toEqual([...Array(CALM).fill('calm'), 'tide']);
+  });
+  it('the whale shows every hidden card for one move', () => {
+    const g = new Game(POOLS[3], 8); earn(g, 'whale'); const m = g.moves; g.use('whale');
+    expect((g.drain().find(e => e.type === 'peek') as { cards: number[] }).cards.length).toBe(22); expect(g.moves).toBe(m + 1);
   });
 });

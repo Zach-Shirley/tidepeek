@@ -67,7 +67,7 @@ html, body { margin: 0; height: 100%; background: #3fb8c4; overflow: hidden; tou
   .overlay { padding: 8px; }
   .panel { padding: 14px 18px; gap: 6px; border-radius: 20px; }
   #menu .panel { width: min(100%, 560px); display: grid; grid-template-columns: 1fr 1fr; }
-  #menu .logo, #menu .tag, #menu .records, #menu .toggles, #menu #play, #menu #how-btn { grid-column: 1 / -1; }
+  #menu .logo, #menu .tag, #menu .records, #menu .toggles, #menu #play { grid-column: 1 / -1; }
   .logo { font-size: 38px; }
   .tag { margin: 0; font-size: 13px; }
   .btn { padding: 9px 14px; font-size: 15px; }
@@ -121,8 +121,45 @@ body { background: radial-gradient(120% 90% at 50% 0%, #8fe3e6 0%, #3fb8c4 45%, 
 .tip { margin: 0; color: var(--muted); font-size: 13px; text-align: center; min-height: 18px; }
 .end-stars { text-align: center; font-size: 40px; color: #ffd166; letter-spacing: 6px; }
 @media (max-width: 480px) { #pools .level em { display: none; } }
-@media (max-height: 500px) { .tip { display: none; } }
+
 
 /* banners sit in the tip strip below the cards, so they never cover the top row */
 .banner { top: auto; bottom: max(4px, env(safe-area-inset-bottom)); font-size: clamp(17px, 4.2vw, 24px); padding: 6px 18px; border-radius: 999px; background: rgba(20, 70, 90, 0.82); z-index: 5; }
 .card.tide .back { animation: ripple 0.7s ease-out 2; }
+
+/* helpers: matched creatures you can call on once */
+.tray { display: flex; gap: 8px; justify-content: center; }
+.helper { position: relative; width: 74px; height: 58px; padding: 3px 2px; border-radius: 14px; border: 2px dashed rgba(255, 255, 255, 0.35); background: rgba(10, 70, 90, 0.35); color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.helper svg { width: 32px; height: 32px; display: block; }
+.helper.wait svg { filter: brightness(0) opacity(0.35); }
+.helper.wait span, .helper.used { opacity: 0.55; }
+.helper.used svg { filter: grayscale(1); }
+.helper.ready { border: 2px solid var(--warm); background: linear-gradient(180deg, #fffdf5, #ffeab0); color: #5a3a08; cursor: pointer; box-shadow: 0 0 14px rgba(255, 210, 90, 0.6); }
+.helper.ready.new { animation: earn 0.7s cubic-bezier(.3, 1.6, .5, 1); }
+.helper.armed { background: linear-gradient(180deg, #ffe08a, #ffb74a); transform: translateY(-4px); }
+.helper:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@keyframes earn { 0% { transform: scale(0.4); } 60% { transform: scale(1.25); } }
+.board.aim .card:not(.up):not(.matched) .back { box-shadow: 0 4px 0 #c9a868, 0 0 0 3px var(--warm); }
+.card.gold .face { box-shadow: 0 4px 0 #cfc6a8, inset 0 0 0 4px var(--warm); }
+.card.peek .in { transform: rotateY(180deg); }
+.card.peek .face { background: linear-gradient(180deg, #e2f6ff, #b9e4f5); }
+.card.fetched { animation: hop 0.5s ease-out; z-index: 2; }
+@keyframes hop { 40% { transform: translateY(-14px) scale(1.06); } }
+.tip { font-size: 15px; font-weight: 700; color: var(--ink); min-height: 20px; }
+@media (max-height: 500px) {
+  .bar .tray { gap: 6px; }
+  .helper { width: 66px; height: 44px; font-size: 11px; padding: 2px; }
+  .helper svg { width: 24px; height: 24px; }
+  .bar { flex-wrap: nowrap; }
+  .pill.dim { display: none; }
+  .tip { position: absolute; bottom: 2px; left: 0; right: 0; font-size: 13px; pointer-events: none; }
+  .banner { bottom: 0; font-size: 15px; padding: 3px 14px; }
+}
+/* a banner takes the tip's place for a moment, and never covers the helpers */
+.banner { bottom: 6px; font-size: 15px; padding: 4px 16px; background: #14465a; text-shadow: none; }
+@media (max-height: 500px) { .banner { bottom: 0; padding: 2px 14px; } }
+@keyframes banner { 0% { opacity: 0; transform: translate(-50%, 6px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+.tip.under { animation: under 1.8s; }
+@keyframes under { 0%, 85% { opacity: 0; } 100% { opacity: 1; } }
+.pill.name { font-size: 14px; padding: 9px 12px; white-space: nowrap; }
+@media (max-width: 380px) { .pill { padding: 7px 10px; } .pill.name { display: none; } }

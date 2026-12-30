@@ -12,8 +12,9 @@ A memory game in a sunny tide pool. Flip sand-dollar cards two at a time to find
 
 - Tap or click a card to flip it, then flip a second one. A match stays face up, and a miss flips back after a moment (or straight away when you flip the next card).
 - Each pair you turn over is one move. Fewer moves earn more stars. The targets are shown in the top bar and on the end screen.
+- **Helpers**: match a creature with a gold card and it helps you once, when you choose. The octopus peeks at a card and its neighbours (one move). The crab fetches the match for a card you turn over. The turtle holds back the next three tide swaps. The whale shows every hidden card for a moment (one move). Each pool has its own one to four helpers.
 - **8 pools**: Shallows, Sandbar, Kelp Corner and Coral Shelf (6 to 12 pairs), then the tidal pools Low Tide, Rip Current, Moon Pool and Deep Reef (up to 15 pairs). Each pool opens when you clear the one before. Your stars and best moves are saved for each pool.
-- Keyboard: arrows or WASD move the cursor, Space or Enter flips, Esc goes to the menu. Enter starts the next pool on the end screen.
+- Keyboard: arrows or WASD move the cursor, Space or Enter flips, 1 to 4 call a helper, Esc goes to the menu. Enter starts the next pool on the end screen.
 
 ## Run it locally
 
@@ -33,8 +34,8 @@ Vite and TypeScript with no runtime dependencies. The cards are real buttons wit
 
 ## Verification
 
-- `npm test` (7 tests): every pool is dealt in exact pairs, matches stay up and misses turn back, a third flip turns a showing miss back, face-up cards ignore flips, the tide swaps after the right number of misses and keeps the deck in pairs, and the move targets. A player with perfect memory clears every pool on three seeds.
-- Headless Chromium (Playwright): how-to, menu, the pools list, Shallows solved through real clicks with a miss and three stars, the end screen (Space can't press a button by accident, Enter starts the next pool), keyboard flipping, a tide swap in Low Tide, Deep Reef fitting at 1280×720, 390×844 and 844×390, and saved stars and best moves after reload. No console errors.
+- `npm test` (12 tests): every pool is dealt in exact pairs, matches stay up and misses turn back, a third flip turns a showing miss back, face-up cards ignore flips, the tide swaps after the right number of misses and keeps the deck in pairs, the move targets, and what each helper does and costs. A player with perfect memory clears every pool on three seeds.
+- Headless Chromium (Playwright), on v1.0: how-to, menu, the pools list, Shallows solved through real clicks with a miss and three stars, the end screen (Space can't press a button by accident, Enter starts the next pool), keyboard flipping, a tide swap in Low Tide, Deep Reef fitting at 1280×720, 390×844 and 844×390, and saved stars and best moves after reload. No console errors.
 - A separate AI agent play-tested the live site in a browser (all 8 pools' layouts, tide swaps, keyboard, rapid clicking, saving) and found no blocking bugs. Its polish notes are fixed in v1.1: banners moved below the cards so they never cover the top row, clearer tide message with a stronger ripple, the end screen only says "Perfect memory!" with no misses, and the urchin and anemone recoloured so they no longer look like the jellyfish.
 - Not tested: real phones and how the music sounds on phone speakers.
 

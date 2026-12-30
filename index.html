@@ -18,11 +18,13 @@
     <main class="game" id="game" hidden>
       <div class="bar">
         <button class="pill btn-icon" id="menu-btn" type="button" aria-label="Menu">☰</button>
+        <div class="pill name" id="pool-name"></div>
         <div class="pill"><span class="lbl">Moves</span><b id="moves">0</b></div>
         <div class="pill"><span class="lbl">Pairs</span><b id="pairs">0/0</b></div>
         <div class="pill dim" id="par"></div>
       </div>
       <div class="board" id="board" role="grid" aria-label="Cards"></div>
+      <div class="tray" id="tray"></div>
       <p class="tip" id="tip"></p>
     </main>
     <div class="banner" id="banner"></div>
@@ -31,7 +33,8 @@
       <div class="panel">
         <h1 class="logo">Tide<span>peek</span></h1>
         <p class="tag">Flip two cards at a time. Find every matching pair of sea creatures.</p>
-        <button class="btn primary" id="play" type="button">Pools <span id="stars-total"></span></button>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="pools-btn" type="button">Pools <span id="stars-total"></span></button>
         <button class="btn" id="how-btn" type="button">How to play</button>
         <div class="toggles">
           <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
@@ -56,6 +59,7 @@
           <li>Tap or click a card to flip it, then flip a second one.</li>
           <li>If the two creatures <b>match</b>, they stay face up. If not, they flip back. Try to remember where they were!</li>
           <li>Clear the pool in as few <b>moves</b> as you can. Each pair you turn over is one move.</li>
+          <li>Match a creature with a <b>gold card</b> and it becomes your helper. Each helper works once. A peek or a splash costs one move.</li>
           <li>In <b>tidal pools</b>, the tide swaps two hidden cards every few misses. Watch for the ripple.</li>
           <li>Keyboard: arrow keys move, Space or Enter flips, Esc goes to the menu.</li>
         </ul>
