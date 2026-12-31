@@ -163,3 +163,6 @@ body { background: radial-gradient(120% 90% at 50% 0%, #8fe3e6 0%, #3fb8c4 45%, 
 @keyframes under { 0%, 85% { opacity: 0; } 100% { opacity: 1; } }
 .pill.name { font-size: 14px; padding: 9px 12px; white-space: nowrap; }
 @media (max-width: 380px) { .pill { padding: 7px 10px; } .pill.name { display: none; } }
+/* phones: the star targets show too, as a quiet line under the bar, or in the empty side of a sideways phone */
+@media (max-width: 600px) and (orientation: portrait) { .pill.dim { display: block; flex-basis: 100%; text-align: center; padding: 0; background: none; border: 0; box-shadow: none; color: var(--ink); } }
+@media (max-height: 500px) and (min-width: 640px) { .pill.dim { display: block; position: fixed; left: 14px; bottom: 12px; } }

@@ -27,7 +27,7 @@ function fit() {
   // the helpers sit under the cards, or up in the bar on a phone held sideways
   const low = innerHeight <= 500;
   if (low) document.querySelector('.bar')!.append($('tray')); else $('tip').before($('tray'));
-  const barH = low ? 52 : 64, tipH = low ? 18 : 26 + 68;
+  const barH = low ? 52 : portrait && innerWidth <= 600 ? 88 : 64, tipH = low ? 18 : 26 + 68;
   const availW = innerWidth - 20 - gap * (cols - 1);
   const availH = innerHeight - barH - tipH - 30 - gap * (rows - 1);
   // cards are 5:6 (w:h)
